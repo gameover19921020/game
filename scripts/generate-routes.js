@@ -14,7 +14,7 @@ const today = new Date().toISOString().slice(0, 10);
 const context = {};
 vm.runInNewContext(dataText, context);
 
-const { games, guideMeta } = context.GameOriContent;
+const { games, guideMeta, entityMeta = [], termVisuals = {} } = context.GameOriContent;
 
 function escapeHtml(value) {
   return String(value)
@@ -25,6 +25,7 @@ function escapeHtml(value) {
 }
 
 function absoluteUrl(relativePath) {
+  if (/^https?:\/\//.test(relativePath)) return relativePath;
   return `${siteUrl}/${relativePath.replace(/^\/+/, "")}`;
 }
 
@@ -95,6 +96,16 @@ function breadcrumbSchema(items) {
   };
 }
 
+function entityVisualFor(entity) {
+  const gameVisuals = termVisuals[entity.game] || {};
+  return gameVisuals[entity.name] || null;
+}
+
+function entityImagePath(entity) {
+  const visual = entityVisualFor(entity);
+  return visual && visual.image ? visual.image : gameImagePath(entity.game);
+}
+
 function seoTags({ title, description, canonicalPath, imagePath, schema, ogType = "article" }) {
   const canonical = absoluteUrl(canonicalPath);
   const image = absoluteUrl(imagePath);
@@ -110,13 +121,14 @@ function seoTags({ title, description, canonicalPath, imagePath, schema, ogType 
 }
 
 function routeHtml(title, description, options) {
+  const baseHref = options.baseHref || "../../";
   return indexHtml
     .replace("<title>GameOri | Chinese Game Guides</title>", `<title>${title}</title>`)
     .replace(
       'content="GameOri is an origin-aware guide hub for Chinese games, combining source-tracked guides, Eastern game context, beginner routes, and multilingual navigation."',
       `content="${description.replace(/"/g, "&quot;")}"`,
     )
-    .replace("</title>", '</title>\n    <base href="../../" />')
+    .replace("</title>", `</title>\n    <base href="${baseHref}" />`)
     .replace("</head>", `${seoTags({ title, description, ...options })}\n  </head>`);
 }
 
@@ -130,6 +142,7 @@ const sitemapUrls = ["index.html", "submit/"];
 
 Object.entries(games).forEach(([id, game]) => {
   const guides = guideMeta.filter((guide) => guide.game === id);
+  const entities = entityMeta.filter((entity) => entity.game === id);
   const relativePath = path.join("games", id);
   sitemapUrls.push(`${relativePath}/`);
   writePage(
@@ -141,6 +154,7 @@ Object.entries(games).forEach(([id, game]) => {
         canonicalPath: `${relativePath}/`,
         imagePath: gameImagePath(id),
         ogType: "website",
+        baseHref: "../../",
         schema: [
           {
             "@context": "https://schema.org",
@@ -168,7 +182,14 @@ Object.entries(games).forEach(([id, game]) => {
               "@type": "Article",
               headline: guide.title,
               url: absoluteUrl(`guides/${guide.id}/`),
-            })),
+            })).concat(
+              entities.map((entity) => ({
+                "@type": "DefinedTerm",
+                name: entity.name,
+                alternateName: entity.enName,
+                url: absoluteUrl(`games/${entity.game}/terms/${entity.slug}/`),
+              })),
+            ),
           },
           breadcrumbSchema([
             { name: "GameOri", path: "index.html" },
@@ -178,6 +199,59 @@ Object.entries(games).forEach(([id, game]) => {
       },
     ),
   );
+
+  if (entities.length) {
+    const databasePath = path.join("games", id, "database");
+    sitemapUrls.push(`${databasePath}/`);
+    writePage(
+      databasePath,
+      routeHtml(
+        `${game.name} 图文资料库 | GameOri`,
+        `${game.cn} ${game.name} 图文资料库，集中整理术语、资源、系统和地图点，并关联攻略文章。`,
+        {
+          canonicalPath: `${databasePath}/`,
+          imagePath: gameImagePath(id),
+          ogType: "website",
+          baseHref: "../../../",
+          schema: [
+            {
+              "@context": "https://schema.org",
+              "@type": "CollectionPage",
+              name: `${game.name} 图文资料库`,
+              description: `${game.cn} ${game.name} 图文资料库，集中整理术语、资源、系统和地图点，并关联攻略文章。`,
+              url: absoluteUrl(`${databasePath}/`),
+              isPartOf: {
+                "@type": "CollectionPage",
+                name: `${game.name} 攻略专题`,
+                url: absoluteUrl(`games/${id}/`),
+              },
+              about: {
+                "@type": "VideoGame",
+                name: game.name,
+                alternateName: game.cn,
+                genre: game.genre,
+                author: game.studio,
+              },
+              mainEntity: {
+                "@type": "ItemList",
+                itemListElement: entities.map((entity, index) => ({
+                  "@type": "ListItem",
+                  position: index + 1,
+                  url: absoluteUrl(`games/${entity.game}/terms/${entity.slug}/`),
+                  name: entity.name,
+                })),
+              },
+            },
+            breadcrumbSchema([
+              { name: "GameOri", path: "index.html" },
+              { name: `${game.name} 攻略专题`, path: `games/${id}/` },
+              { name: `${game.name} 图文资料库`, path: `${databasePath}/` },
+            ]),
+          ],
+        },
+      ),
+    );
+  }
 });
 
 guideMeta.forEach((guide) => {
@@ -189,6 +263,7 @@ guideMeta.forEach((guide) => {
     routeHtml(`${guide.title} | ${game.name} 攻略`, `${game.cn} ${guide.title}：${guide.summary}`, {
       canonicalPath: `${relativePath}/`,
       imagePath: gameImagePath(guide.game),
+      baseHref: "../../",
       schema: [
         {
           "@context": "https://schema.org",
@@ -240,6 +315,57 @@ guideMeta.forEach((guide) => {
   );
 });
 
+entityMeta.forEach((entity) => {
+  const game = games[entity.game];
+  const relativePath = path.join("games", entity.game, "terms", entity.slug);
+  sitemapUrls.push(`${relativePath}/`);
+  const visual = entityVisualFor(entity);
+  writePage(
+    relativePath,
+    routeHtml(`${entity.name} | ${game.name} 图文词条`, `${game.cn} ${entity.name}：${entity.description}`, {
+      canonicalPath: `${relativePath}/`,
+      imagePath: entityImagePath(entity),
+      baseHref: "../../../../",
+      schema: [
+        {
+          "@context": "https://schema.org",
+          "@type": "DefinedTerm",
+          name: entity.name,
+          alternateName: entity.enName,
+          description: entity.description,
+          url: absoluteUrl(`${relativePath}/`),
+          image: absoluteUrl(entityImagePath(entity)),
+          inDefinedTermSet: {
+            "@type": "DefinedTermSet",
+            name: `${game.name} 图文资料库`,
+            url: absoluteUrl(`games/${entity.game}/database/`),
+          },
+          isPartOf: {
+            "@type": "CollectionPage",
+            name: `${game.name} 攻略专题`,
+            url: absoluteUrl(`games/${entity.game}/`),
+          },
+          subjectOf: entity.relatedGuides.map((guideId) => {
+            const guide = guideMeta.find((item) => item.id === guideId);
+            return {
+              "@type": "Article",
+              headline: guide ? guide.title : guideId,
+              url: absoluteUrl(`guides/${guideId}/`),
+            };
+          }),
+          sameAs: visual && visual.source ? visual.source : undefined,
+        },
+        breadcrumbSchema([
+          { name: "GameOri", path: "index.html" },
+          { name: `${game.name} 攻略专题`, path: `games/${entity.game}/` },
+          { name: `${game.name} 图文资料库`, path: `games/${entity.game}/database/` },
+          { name: entity.name, path: `${relativePath}/` },
+        ]),
+      ],
+    }),
+  );
+});
+
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapUrls
@@ -262,4 +388,4 @@ Sitemap: ${siteUrl}/sitemap.xml
 `,
 );
 
-console.log(`Generated ${Object.keys(games).length} game pages and ${guideMeta.length} guide pages.`);
+console.log(`Generated ${Object.keys(games).length} game pages, ${guideMeta.length} guide pages, and ${entityMeta.length} term pages.`);

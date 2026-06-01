@@ -39,6 +39,48 @@ const games = {
   mechabreak: { name: "Mecha BREAK", cn: "解限机", studio: "Amazing Seasun", genre: "Mecha action shooter", art: art.mechabreak, sources: [{ label: "Mecha BREAK official", url: "https://www.mechabreak.com/" }, { label: "Steam - Mecha BREAK", url: "https://store.steampowered.com/app/2452280/Mecha_BREAK/" }] },
 };
 
+const termVisuals = {
+  blackmyth: {
+    土地庙: { image: "https://static.wikia.nocookie.net/blackmythwukong/images/3/31/Keeper%27s_Shrine.jpg/revision/latest/scale-to-width-down/900?cb=20240925173916", source: "https://blackmythwukong.fandom.com/wiki/Keeper%27s_Shrine", sourceLabel: "Black Myth: Wukong Wiki", caption: "Keeper's Shrine / 土地庙节点画面" },
+    定身术: { image: "https://static.wikia.nocookie.net/blackmythwukong/images/e/ec/Immobilize.png/revision/latest?cb=20240831100212", source: "https://blackmythwukong.fandom.com/wiki/Immobilize", sourceLabel: "Black Myth: Wukong Wiki", caption: "Immobilize / 定身术法术图标" },
+    精魄: { image: "https://static.wikia.nocookie.net/blackmythwukong/images/4/44/Wandering_Wight_Spirit.png/revision/latest?cb=20240821093337", source: "https://blackmythwukong.fandom.com/wiki/Spirits", sourceLabel: "Black Myth: Wukong Wiki", caption: "Spirit / 精魄示例图标" },
+    精魄技能: { image: "https://static.wikia.nocookie.net/blackmythwukong/images/4/44/Wandering_Wight_Spirit.png/revision/latest?cb=20240821093337", source: "https://blackmythwukong.fandom.com/wiki/Spirits", sourceLabel: "Black Myth: Wukong Wiki", caption: "Spirit skill / 精魄技能示例" },
+    葫芦: { image: "https://static.wikia.nocookie.net/blackmythwukong/images/4/47/Old_Gourd.png/revision/latest?cb=20240831231419", source: "https://blackmythwukong.fandom.com/wiki/Gourds", sourceLabel: "Black Myth: Wukong Wiki", caption: "Gourd / 回复葫芦图标" },
+    变身窗口: { image: "https://static.wikia.nocookie.net/blackmythwukong/images/0/06/Red_Tides_alt.png/revision/latest?cb=20240903182038", source: "https://blackmythwukong.fandom.com/wiki/Transformations", sourceLabel: "Black Myth: Wukong Wiki", caption: "Transformation / 变身法术示例" },
+  },
+  genshin: {
+    原粹树脂: { image: "https://static.wikia.nocookie.net/gensin-impact/images/8/8c/Item_Original_Resin.png/revision/latest?cb=20250618054908", source: "https://genshin-impact.fandom.com/wiki/Original_Resin", sourceLabel: "Genshin Impact Wiki", caption: "Original Resin / 原粹树脂图标" },
+    "冒险等阶 45": { image: "https://static.wikia.nocookie.net/gensin-impact/images/e/ec/Item_Adventure_EXP.png/revision/latest?cb=20201116045301", source: "https://genshin-impact.fandom.com/wiki/Adventure_Rank", sourceLabel: "Genshin Impact Wiki", caption: "Adventure EXP / 冒险等阶经验图标" },
+    天赋书: { image: "https://static.wikia.nocookie.net/gensin-impact/images/1/1a/Item_Guide_to_Freedom.png/revision/latest?cb=20210106071929", source: "https://genshin-impact.fandom.com/wiki/Guide_to_Freedom", sourceLabel: "Genshin Impact Wiki", caption: "Talent Level-Up Material / 天赋书示例图标" },
+    圣遗物: { image: "https://static.wikia.nocookie.net/gensin-impact/images/7/7e/Tutorial_Swipe_to_Select_Artifacts_1.png/revision/latest?cb=20240115133854", source: "https://genshin-impact.fandom.com/wiki/Artifact", sourceLabel: "Genshin Impact Wiki", caption: "Artifact / 圣遗物选择教程截图" },
+    七天神像: { image: "https://static.wikia.nocookie.net/gensin-impact/images/c/c3/Statue_of_The_Seven_Mondstadt.png/revision/latest/scale-to-width-down/600?cb=20260226143455", source: "https://genshin-impact.fandom.com/wiki/Statue_of_The_Seven", sourceLabel: "Genshin Impact Wiki", caption: "Statue of The Seven / 七天神像" },
+    传送锚点: { image: "https://static.wikia.nocookie.net/gensin-impact/images/5/5f/Teleport_Waypoint_Unlocked.png/revision/latest/scale-to-width-down/500?cb=20250724143911", source: "https://genshin-impact.fandom.com/wiki/Teleport_Waypoint", sourceLabel: "Genshin Impact Wiki", caption: "Teleport Waypoint / 已解锁传送锚点" },
+  },
+  hsr: {
+    开拓力: { image: "https://static.wikia.nocookie.net/houkai-star-rail/images/7/7a/Item_Trailblaze_Power.png/revision/latest?cb=20230428035051", source: "https://honkai-star-rail.fandom.com/wiki/Trailblaze_Power", sourceLabel: "Honkai: Star Rail Wiki", caption: "Trailblaze Power / 开拓力图标" },
+    光锥: { image: "https://static.wikia.nocookie.net/houkai-star-rail/images/e/ea/Icon_Light_Cone.png/revision/latest?cb=20240130190656", source: "https://honkai-star-rail.fandom.com/wiki/Light_Cone", sourceLabel: "Honkai: Star Rail Wiki", caption: "Light Cone / 光锥入口图标" },
+    行迹: { image: "https://static.wikia.nocookie.net/houkai-star-rail/images/d/df/Icon_Traces.png/revision/latest?cb=20260111140646", source: "https://honkai-star-rail.fandom.com/wiki/Trace", sourceLabel: "Honkai: Star Rail Wiki", caption: "Trace / 行迹图标" },
+    遗器: { image: "https://static.wikia.nocookie.net/houkai-star-rail/images/a/ab/Icon_Relics.png/revision/latest?cb=20240130191001", source: "https://honkai-star-rail.fandom.com/wiki/Relic", sourceLabel: "Honkai: Star Rail Wiki", caption: "Relic / 遗器入口图标" },
+  },
+  zzz: {
+    代理人: { image: "https://static.wikia.nocookie.net/zenless-zone-zero/images/0/0a/Icon_Agents.png/revision/latest?cb=20240602213222", source: "https://zenless-zone-zero.fandom.com/wiki/Agent", sourceLabel: "Zenless Zone Zero Wiki", caption: "Agent / 代理人入口图标" },
+    邦布: { image: "https://static.wikia.nocookie.net/zenless-zone-zero/images/c/ce/Base_Bangboo_Portrait.png/revision/latest/scale-to-width-down/900?cb=20250722225256", source: "https://zenless-zone-zero.fandom.com/wiki/Bangboo", sourceLabel: "Zenless Zone Zero Wiki", caption: "Bangboo / 邦布形象图" },
+    驱动盘: { image: "https://static.wikia.nocookie.net/zenless-zone-zero/images/9/98/Equipment_Menu_Screen.png/revision/latest?cb=20250426011317", source: "https://zenless-zone-zero.fandom.com/wiki/Drive_Disc", sourceLabel: "Zenless Zone Zero Wiki", caption: "Drive Disc / 驱动盘装备界面" },
+    电量: { image: "https://static.wikia.nocookie.net/zenless-zone-zero/images/2/26/Item_Battery_Charge.png/revision/latest?cb=20231127070241", source: "https://zenless-zone-zero.fandom.com/wiki/Battery_Charge", sourceLabel: "Zenless Zone Zero Wiki", caption: "Battery Charge / 电量图标" },
+  },
+  wuwa: {
+    数据坞: { image: "https://static.wikia.nocookie.net/wutheringwaves/images/2/2f/Icon_Data_Bank.png/revision/latest?cb=20240603222600", source: "https://wutheringwaves.fandom.com/wiki/Data_Bank", sourceLabel: "Wuthering Waves Wiki", caption: "Data Bank / 数据坞图标" },
+    声骸: { image: "https://static.wikia.nocookie.net/wutheringwaves/images/a/a0/Echo.jpg/revision/latest?cb=20250105215013", source: "https://wutheringwaves.fandom.com/wiki/Echo", sourceLabel: "Wuthering Waves Wiki", caption: "Echo / 声骸系统图" },
+    "声骸 COST": { image: "https://static.wikia.nocookie.net/wutheringwaves/images/a/a0/Echo.jpg/revision/latest?cb=20250105215013", source: "https://wutheringwaves.fandom.com/wiki/Echo", sourceLabel: "Wuthering Waves Wiki", caption: "Echo COST / 声骸 COST 参考图" },
+    协奏能量: { image: "https://static.wikia.nocookie.net/wutheringwaves/images/0/01/Tutorial_Combat_Concerto_Energy.png/revision/latest/scale-to-width-down/900?cb=20241214152449", source: "https://wutheringwaves.fandom.com/wiki/Concerto_Energy", sourceLabel: "Wuthering Waves Wiki", caption: "Concerto Energy / 协奏能量教程图" },
+    延奏技能: { image: "https://static.wikia.nocookie.net/wutheringwaves/images/0/01/Tutorial_Combat_Concerto_Energy.png/revision/latest/scale-to-width-down/900?cb=20241214152449", source: "https://wutheringwaves.fandom.com/wiki/Outro_Skill", sourceLabel: "Wuthering Waves Wiki", caption: "Outro Skill / 延奏技能触发参考" },
+    共鸣解放: { image: "https://static.wikia.nocookie.net/wutheringwaves/images/4/43/Tutorial_Combat_Resonance_Liberation.png/revision/latest/scale-to-width-down/900?cb=20241214152540", source: "https://wutheringwaves.fandom.com/wiki/Resonance_Liberation", sourceLabel: "Wuthering Waves Wiki", caption: "Resonance Liberation / 共鸣解放教程图" },
+    传送信标: { image: "https://static.wikia.nocookie.net/wutheringwaves/images/0/05/Resonance_Beacon_Exploration_Progress.png/revision/latest/scale-to-width-down/900?cb=20251207215753", source: "https://wutheringwaves.fandom.com/wiki/Resonance_Beacon", sourceLabel: "Wuthering Waves Wiki", caption: "Resonance Beacon / 传送信标探索进度" },
+    声匣: { image: "https://static.wikia.nocookie.net/wutheringwaves/images/6/69/Item_Sonance_Casket.png/revision/latest?cb=20240524152639", source: "https://wutheringwaves.fandom.com/wiki/Sonance_Casket", sourceLabel: "Wuthering Waves Wiki", caption: "Sonance Casket / 声匣图标" },
+    结晶波片: { image: "https://static.wikia.nocookie.net/wutheringwaves/images/e/e9/Item_Waveplate.png/revision/latest?cb=20240712182653", source: "https://wutheringwaves.fandom.com/wiki/Waveplate", sourceLabel: "Wuthering Waves Wiki", caption: "Waveplate / 结晶波片图标" },
+  },
+};
+
 const guideMeta = [
   { id: "bm-ch1", game: "blackmyth", type: "beginner", minutes: 12, difficulty: 2, popularity: 98, title: "第一章开荒：土地庙、定身术与精魄", summary: "建立第一章探索循环：土地庙检查、定身术窗口、精魄装备和葫芦补给。", goal: "降低早期 Boss 卡关率，先形成稳定探索节奏。", resources: ["土地庙", "定身术", "精魄", "葫芦"], steps: ["每到土地庙先保存、看天赋和补给。", "定身术留给 Boss 硬直或安全喝药窗口。", "击败精魄敌人后回土地庙确认是否可装备。"] },
   { id: "bm-boss", game: "blackmyth", type: "boss", minutes: 15, difficulty: 3, popularity: 94, title: "Boss 战复盘模板：三段式看招", summary: "用起手、追击、惩罚窗口拆解动作 Boss，不再只靠硬背招式。", goal: "把失败转化成可执行的下一轮调整。", resources: ["翻滚节奏", "定身术", "棍势", "药材"], steps: ["先只观察 Boss 起手动作，减少贪刀。", "记录哪一招后摇最长，再安排重棍或法术。", "连续失败时优先升级回复和防御。"] },
@@ -151,5 +193,113 @@ const termDescriptions = {
   遗器: "《崩坏：星穹铁道》的装备系统，前期主词条正确通常比套装毕业更重要。",
 };
 
-globalThis.GameOriContent = { art, games, guideMeta, termDescriptions };
+const entityConfig = {
+  blackmyth: {
+    土地庙: "keepers-shrine",
+    定身术: "immobilize",
+    精魄: "spirits",
+    葫芦: "gourd",
+    翻滚节奏: "dodge-timing",
+    棍势: "focus-points",
+    精魄技能: "spirit-skill",
+    气力: "stamina",
+    变身窗口: "transformation-window",
+    "支线 NPC": "sidequest-npc",
+    宝箱: "chests",
+    药材: "medicine-materials",
+  },
+  genshin: {
+    原粹树脂: "original-resin",
+    "冒险等阶 45": "adventure-rank-45",
+    天赋书: "talent-books",
+    圣遗物: "artifacts",
+    元素附着: "elemental-application",
+    "主 C": "main-dps",
+    辅助: "support-role",
+    充能: "energy-recharge",
+    七天神像: "statue-of-the-seven",
+    传送锚点: "teleport-waypoint",
+    神瞳: "oculi",
+    声望: "reputation",
+  },
+  hsr: {
+    开拓力: "trailblaze-power",
+    光锥: "light-cone",
+    行迹: "traces",
+    遗器: "relics",
+    速度: "speed",
+    战技点: "skill-points",
+    削韧: "toughness-break",
+    生存位: "sustain-slot",
+    速度轴: "speed-tuning",
+    能量: "energy",
+    弱点: "weakness",
+    拟造花萼: "calyx",
+  },
+  zzz: {
+    代理人: "agents",
+    邦布: "bangboo",
+    驱动盘: "drive-discs",
+    电量: "battery-charge",
+    失衡: "daze",
+    连携技: "chain-attack",
+    支援突击: "assist",
+    闪避反击: "dodge-counter",
+    暴击: "crit",
+    异常精通: "anomaly-proficiency",
+    能量回复: "energy-regen",
+    压力值: "pressure",
+  },
+  wuwa: {
+    数据坞: "data-bank",
+    "声骸 COST": "echo-cost",
+    合鸣效果: "sonata-effect",
+    调谐器: "tuner",
+    协奏能量: "concerto-energy",
+    延奏技能: "outro-skill",
+    共鸣解放: "resonance-liberation",
+    传送信标: "resonance-beacon",
+    声匣: "sonance-casket",
+    精英怪: "elite-enemy",
+    结晶波片: "waveplate",
+    声骸经验: "echo-exp",
+  },
+};
+
+const entityTypeHints = {
+  term: ["元素附着", "主 C", "辅助", "充能", "速度", "战技点", "削韧", "速度轴", "弱点", "失衡", "连携技", "支援突击", "闪避反击", "暴击", "异常精通", "协奏能量", "延奏技能", "共鸣解放", "翻滚节奏", "棍势", "气力", "变身窗口"],
+  resource: ["原粹树脂", "天赋书", "圣遗物", "开拓力", "光锥", "行迹", "遗器", "电量", "驱动盘", "邦布", "数据坞", "声骸 COST", "调谐器", "结晶波片", "声骸经验", "精魄", "精魄技能", "葫芦", "药材", "声匣"],
+  map: ["土地庙", "支线 NPC", "宝箱", "七天神像", "传送锚点", "神瞳", "声望", "传送信标", "精英怪"],
+  system: ["冒险等阶 45", "代理人", "压力值", "合鸣效果", "生存位", "拟造花萼"],
+};
+
+function entityTypeFor(term) {
+  const found = Object.entries(entityTypeHints).find(([, terms]) => terms.includes(term));
+  return found ? found[0] : "term";
+}
+
+function entityEnglishName(gameId, term) {
+  const caption = termVisuals[gameId] && termVisuals[gameId][term] && termVisuals[gameId][term].caption;
+  return caption ? caption.split("/")[0].trim() : term;
+}
+
+const entityMeta = Object.entries(entityConfig).flatMap(([gameId, terms]) =>
+  Object.entries(terms).map(([term, slug]) => {
+    const relatedGuides = guideMeta.filter((guide) => guide.game === gameId && guide.resources.includes(term)).map((guide) => guide.id);
+    const visual = termVisuals[gameId] && termVisuals[gameId][term];
+    return {
+      id: `${gameId}-${slug}`,
+      game: gameId,
+      slug,
+      name: term,
+      enName: entityEnglishName(gameId, term),
+      type: entityTypeFor(term),
+      description: termDescriptions[term] || `${term} 是《${games[gameId].cn}》攻略资料库中的核心概念，适合在阅读路线前先确认解锁状态、用途和关联攻略。`,
+      status: visual && visual.image ? "verified-image" : "needs-image",
+      relatedGuides,
+    };
+  }),
+);
+
+globalThis.GameOriContent = { art, games, guideMeta, termDescriptions, termVisuals, entityMeta };
 })();
